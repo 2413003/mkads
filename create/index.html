@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Create an ad: MK Ads</title>
+<meta name="description" content="Make your ad, pick your places in Milton Keynes and send it to us.">
+<link rel="canonical" href="https://2413003.github.io/mkads/create/">
+<meta property="og:type" content="website"><meta property="og:title" content="Create an ad: MK Ads"><meta property="og:description" content="Make your ad, pick your places in Milton Keynes and send it to us."><meta property="og:image" content="https://2413003.github.io/mkads/assets/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="module" src="../assets/js/create.js"></script>
+</head>
+<body class="app">
+<header class="top"><a class="logo" href="../" aria-label="MK Ads home"><svg aria-hidden="true" viewBox="0 0 64 64"><g fill="#a4a9ae" stroke="#a4a9ae" stroke-width="1.6" stroke-linejoin="round"><path d="M31.8 42.2L53.6 47.8L43.6 9.1L21.8 3.5Z"/><path d="M33.4 48.5L35.6 49.1L33.7 41.9L31.6 41.3Z"/><path d="M53.0 53.6L55.2 54.1L53.3 46.9L51.2 46.4Z"/></g><g fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="round"><path d="M10.2 48.7L32.0 54.4L42.2 9.5L20.4 3.9Z"/><path d="M8.8 54.9L11.0 55.4L12.6 48.3L10.4 47.7Z"/><path d="M28.4 59.9L30.6 60.5L32.2 53.4L30.0 52.8Z"/></g><path class="p" stroke-width="1" stroke-linejoin="round" d="M13.5 45.3L30.5 49.7L38.6 14.0L21.6 9.6Z"/></svg><b>MK Ads</b></a><nav class="prog" id="prog" aria-label="Steps"><button type="button">Ad</button><button type="button">Places</button><button type="button">Dates</button><button type="button">Send</button></nav><a class="go" href="#ads" id="mine">Your ads</a></header>
+<main class="make" id="make">
+  <section class="stage" aria-label="Preview">
+    <div class="view" id="view"></div>
+    <div class="strip" id="strip"></div>
+    <div class="map tap" id="map" hidden></div>
+    <div class="block" id="block" hidden></div>
+  </section>
+  <form class="panel" id="panel" novalidate>
+    <div class="panel-in" id="s0">
+      <h1 tabindex="-1">Your ad</h1>
+      <div class="f"><label for="name">Business name</label><input class="in" id="name" autocomplete="organization" maxlength="60" enterkeyhint="next"><p class="err" id="need" role="alert" hidden>Add your business name.</p></div>
+      <div class="f"><label for="msg">Message</label><textarea class="in" id="msg" rows="2" maxlength="90" placeholder="What do you want people to know?"></textarea></div>
+      <fieldset class="f"><legend>Colour</legend><div class="sw" id="sw"></div></fieldset>
+      <fieldset class="f"><legend>Style</legend><div class="looks" id="looks"></div></fieldset>
+      <div class="f"><span class="lab">Logo or photo</span><div id="pic"></div><input type="file" id="file" accept="image/*" hidden></div>
+      <div class="f"><label for="url">Website</label><input class="in" id="url" type="url" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="yourbusiness.co.uk"><p class="hint">Adds a QR code people can scan.</p></div>
+    </div>
+    <div class="panel-in" id="s1" hidden>
+      <h1 tabindex="-1">Your places</h1>
+      <fieldset class="f"><legend>What kind?</legend><div class="kinds" id="kinds"></div><p class="err" id="none" role="alert" hidden>Pick at least one kind of place.</p></fieldset>
+      <div class="f"><label for="at">Where?</label><select class="in" id="at"></select></div>
+      <div class="f reach"><label for="far">How far around it?</label><input type="range" id="far" min="0" max="10"><output for="far" id="reach"></output></div>
+    </div>
+    <div class="panel-in" id="s2" hidden>
+      <h1 tabindex="-1">Dates and budget</h1>
+      <fieldset class="f"><legend>Start</legend><div class="seg"><label><input type="radio" name="when" value="asap">As soon as possible</label><label><input type="radio" name="when" value="date">Pick a date</label></div><input class="in" type="date" id="start" aria-label="Start date" style="margin-top:8px" hidden></fieldset>
+      <fieldset class="f"><legend>How many weeks?</legend><div class="seg" id="weeks"></div></fieldset>
+      <div class="f"><label for="budget">Budget</label><div class="money"><input class="in" id="budget" inputmode="numeric" maxlength="8" placeholder="Total for the whole run"></div><p class="hint">Not sure? Leave it blank. You approve the price before anything is printed.</p></div>
+    </div>
+    <div class="panel-in" id="s3" hidden>
+      <h1 tabindex="-1">Send it to us</h1>
+      <div class="sum" id="sum"></div>
+      <div class="f"><label for="who">Your name</label><input class="in" id="who" autocomplete="name" maxlength="80"></div>
+      <div class="f"><label for="tel">Phone <small>Optional</small></label><input class="in" id="tel" type="tel" autocomplete="tel" maxlength="30"></div>
+      <p class="hint" id="attach" hidden></p>
+      <p class="hint" id="after">This opens your email app with everything filled in. Just press send.</p>
+    </div>
+    <div class="bar"><button type="button" class="btn quiet" id="back">Back</button><button class="btn" id="next">Next</button></div>
+  </form>
+</main>
+<main class="page" id="list" hidden></main>
+</body>
+</html>

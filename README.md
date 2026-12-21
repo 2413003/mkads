@@ -19,3 +19,14 @@ relevance for consumers: e.g. rather than just constantly trying to sell people 
 
 
 Also longterm should be possible for advertisers to just click a button and they don’t need to do anything, mk ads just extracts all existing info about their product/service(s) from a website given like amazon listing or ebay listing or deliveroo listing etc or their shopify website or woocommerce website and it then pulls this info immediately and asks advertiser to confirm if this is correct, and they can edit it themselves if not entirely. This streamlines process making 10x easier & quicker to make ads
+
+
+## The site
+
+Plain HTML, CSS and JavaScript, no build step. GitHub Pages publishes whatever is on `main`.
+
+- `index.html` is the landing page, `create/` makes and books an ad, `host/` is for places with space, `ad/` opens the link in a booking email and gives a print file for each kind of place.
+- `assets/js/ads.js` draws the ad. `assets/js/data.js` holds the kinds of place and the grid squares.
+- Bookings and spaces open the person's own email app with a message to the MK contact address (scrambled near the bottom of `ads.js`). Nothing is sent or stored anywhere else. "Your ads" lives in the visitor's browser.
+- The pictures are 3D renders with the ad space left white, so the page can multiply any ad onto them.
+- Grid square shapes come from OpenStreetMap, so keep the "© OpenStreetMap" link on the map.
