@@ -26,10 +26,11 @@
       <div class="f"><label for="biz">Business name</label><input class="in" id="biz" autocomplete="organization" maxlength="80"><p class="err" id="need" role="alert" hidden>Add your business name.</p></div>
       <div class="f"><label for="pc">Postcode</label><input class="in" id="pc" autocomplete="postal-code" autocapitalize="characters" maxlength="10"></div>
       <div class="f"><label for="who">Your name</label><input class="in" id="who" autocomplete="name" maxlength="80"></div>
+      <div class="f"><label for="mail">Email address</label><input class="in" id="mail" type="email" autocomplete="email" maxlength="120"><p class="err" id="nomail" role="alert" hidden>Add your email address, so we can reply.</p></div>
       <div class="f"><label for="tel">Phone <small>Optional</small></label><input class="in" id="tel" type="tel" autocomplete="tel" maxlength="30"></div>
-      <p class="hint" id="after">This opens your email app with everything filled in. Just press send.</p>
+      <p class="hint" id="after" role="status" hidden></p>
     </div>
-    <div class="bar"><button class="btn">Write my email</button></div>
+    <div class="bar"><button class="btn">List my space</button></div>
   </form>
 </main>
 </body>

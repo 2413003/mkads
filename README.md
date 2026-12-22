@@ -27,6 +27,6 @@ Plain HTML, CSS and JavaScript, no build step. GitHub Pages publishes whatever i
 
 - `index.html` is the landing page, `create/` makes and books an ad, `host/` is for places with space, `ad/` opens the link in a booking email and gives a print file for each kind of place.
 - `assets/js/ads.js` draws the ad. `assets/js/data.js` holds the kinds of place and the grid squares.
-- Bookings and spaces open the person's own email app with a message to the MK contact address (scrambled near the bottom of `ads.js`). Nothing is sent or stored anywhere else. "Your ads" lives in the visitor's browser.
+- Bookings and spaces send themselves from the page to the MK contact address (scrambled near the bottom of `ads.js`) through FormSubmit, which emails each one on. The first one makes FormSubmit send an "Activate Form" link, and it holds messages until that is clicked. Nothing is stored anywhere else. "Your ads" lives in the visitor's browser.
 - The pictures are 3D renders with the ad space left white, so the page can multiply any ad onto them.
 - Grid square shapes come from OpenStreetMap, so keep the "© OpenStreetMap" link on the map.

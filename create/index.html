@@ -48,9 +48,10 @@
       <h1 tabindex="-1">Send it to us</h1>
       <div class="sum" id="sum"></div>
       <div class="f"><label for="who">Your name</label><input class="in" id="who" autocomplete="name" maxlength="80"></div>
+      <div class="f"><label for="mail">Email address</label><input class="in" id="mail" type="email" autocomplete="email" maxlength="120"><p class="err" id="nomail" role="alert" hidden>Add your email address, so we can reply.</p></div>
       <div class="f"><label for="tel">Phone <small>Optional</small></label><input class="in" id="tel" type="tel" autocomplete="tel" maxlength="30"></div>
       <p class="hint" id="attach" hidden></p>
-      <p class="hint" id="after">This opens your email app with everything filled in. Just press send.</p>
+      <p class="hint" id="after" role="status" hidden></p>
     </div>
     <div class="bar"><button type="button" class="btn quiet" id="back">Back</button><button class="btn" id="next">Next</button></div>
   </form>

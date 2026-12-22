@@ -1,4 +1,4 @@
-import {$,$$,esc,PLACES,COLOURS,STEPS,SQUARES,room,hang,rehang,drawAd,picture,readPicture,mountMap,area,fresh,ads,saveAd,dropAd,place,link,fontReady,pack,mailto,fallback,BASE} from './ads.js';
+import {$,$$,esc,PLACES,COLOURS,STEPS,SQUARES,room,hang,rehang,drawAd,picture,readPicture,mountMap,area,fresh,ads,saveAd,dropAd,place,link,fontReady,pack,deliver,isEmail,fallback,BASE} from './ads.js';
 const Q=new URLSearchParams(location.search),HASH=['','#places','#dates','#send'],small=matchMedia('(max-width:999px)');
 const nearest=n=>STEPS.reduce((a,b,i)=>Math.abs(b-n)<Math.abs(STEPS[a]-n)?i:a,0);
 
@@ -70,16 +70,18 @@ const kinds=()=>ad.places.length===PLACES.length?'Any kind of place':ad.places.m
 const when=()=>ad.start?new Date(ad.start+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'As soon as possible';
 const cost=()=>ad.budget?'£'+money(ad.budget):'Not sure yet';
 function sum(){$('#sum').innerHTML=[['Ad',ad.name+(ad.msg?': '+ad.msg:''),0],['Places',kinds(),1],['Where',area(ad.at,ad.n),1],['Start',when(),2],['For',ad.weeks+' weeks',2],['Budget',cost(),2]].map(([a,b,s])=>`<button type="button" data-s="${s}" aria-label="${a}: ${esc(b)}. Change"><span>${a}</span><b>${esc(b)}</b></button>`).join('');
-  $('#attach').hidden=!ad.img;$('#attach').textContent=`Attach your ${ad.kind} to the email too.`;$$('.room',block).forEach(r=>r.classList.toggle('off',!ad.places.includes(r.dataset.room)))}
+  $('#attach').hidden=!ad.img;$('#attach').textContent=`We’ll email you to ask for your ${ad.kind}.`;$$('.room',block).forEach(r=>r.classList.toggle('off',!ad.places.includes(r.dataset.room)))}
 $('#sum').onclick=e=>{const b=e.target.closest('button');if(b)to(+b.dataset.s)};
-function body(){return ['Hi MK Ads,','','I’d like to book an ad.','','Business: '+ad.name,ad.msg&&'Message: '+ad.msg,link(ad.url)&&'Website: '+link(ad.url),'Places: '+kinds(),'Where: '+area(ad.at,ad.n),'Start: '+when(),'For: '+ad.weeks+' weeks','Budget: '+cost(),ad.img&&`My ${ad.kind} is attached.`,'','My ad:',BASE+'ad/#'+pack(ad),'',$('#who').value.trim(),$('#tel').value.trim()].filter(l=>l!==false&&l!==null&&l!==undefined&&l!==0).join('\n').trim()}
-function send(){const b=body();ad.sent=Date.now();saveAd(ad);mine();fallback($('#after'),b);location.href=mailto('MK Ads: '+ad.name,b)}
+function body(){return ['Hi MK Ads,','','I’d like to book an ad.','','Business: '+ad.name,ad.msg&&'Message: '+ad.msg,link(ad.url)&&'Website: '+link(ad.url),'Places: '+kinds(),'Where: '+area(ad.at,ad.n),'Start: '+when(),'For: '+ad.weeks+' weeks','Budget: '+cost(),ad.img&&`I have a ${ad.kind} to send you.`,'','My ad:',BASE+'ad/#'+pack(ad),'',$('#who').value.trim(),$('#tel').value.trim()].filter(l=>l!==false&&l!==null&&l!==undefined&&l!==0).join('\n').trim()}
+function send(){const m=$('#mail').value.trim(),n=$('#next');$('#nomail').hidden=isEmail(m);if(!isEmail(m)){$('#mail').focus();return}
+  const b=body();n.disabled=true;n.textContent='Sending';$('#after').hidden=true;
+  deliver('MK Ads: '+ad.name,b,m).then(()=>{ad.sent=Date.now();saveAd(ad);mine();n.disabled=false;n.textContent='Send my ad';n.hidden=true;$('#after').hidden=false;$('#after').textContent='Sent. We’ll email you with places and a price. Nothing’s printed until you say yes.'},()=>{n.disabled=false;n.textContent='Send my ad';fallback($('#after'),b)})}
 
 /* ---------- moving between steps ---------- */
 let moved=false;const prog=$$('#prog button'),stop=i=>{if(i>0&&!ad.name.trim())return ['#name','#need',0];if(i>1&&!ad.places.length)return ['#kinds input','#none',1]};
 function to(i){const s=stop(i);if(s){if(step!==s[2])location.hash=HASH[s[2]];show(s[2]);$(s[1]).hidden=false;$(s[0]).focus();if(s[2]===0)$(s[0]).setAttribute('aria-invalid','true');return}if(HASH[i])location.hash=HASH[i];else if(location.hash){history.pushState(null,'',location.pathname);route()}}
 function show(i){step=i;for(let k=0;k<4;k++)$('#s'+k).hidden=k!==i;prog.forEach((b,k)=>{k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.classList.toggle('done',k<i)});
-  V.hidden=strip.hidden=i===1||i===3;mapEl.hidden=i!==1;block.hidden=i!==3;$('#back').hidden=!i;$('#next').textContent=i===3?'Write my email':'Next';
+  V.hidden=strip.hidden=i===1||i===3;mapEl.hidden=i!==1;block.hidden=i!==3;$('#back').hidden=!i;$('#next').hidden=false;$('#next').textContent=i===3?'Send my ad':'Next';
   if(i===1)where();if(i===3)sum();frame();paint();$('#panel').scrollTop=0;scrollTo(0,0);if(moved)$('#s'+i+' h1').focus({preventScroll:true});moved=true}
 function route(){const h=location.hash;if(h==='#ads'){list();return}$('#list').hidden=true;$('#make').hidden=false;$('#prog').hidden=false;let i=Math.max(0,HASH.indexOf(h));const s=stop(i);if(s)i=s[2];show(i)}
 addEventListener('hashchange',route);addEventListener('popstate',route);

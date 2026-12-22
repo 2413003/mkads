@@ -141,11 +141,17 @@ export function unpack(h){try{const o=JSON.parse(new TextDecoder().decode(Uint8A
   if(!/^#[0-9a-f]{6}$/i.test(a.col))a.col=COLOURS[0][1];if(!SQUARES.some(s=>s.n===a.at))a.at='Central Milton Keynes';a.n=Math.min(SQUARES.length,Math.max(1,a.n));
   if(Array.isArray(o.p))a.places=o.p.filter(place);if(!a.places.length)a.places=PLACES.map(p=>p.id);a.had=o.k||'';return a}catch(e){return null}}
 
-/* ---------- sending: writes an email for the person to send themselves ---------- */
+/* ---------- sending ---------- */
 const X='6456505557545457240611070f0d0a030c05094a05074a110f';       // the MK contact address, scrambled so spam bots can't read it
 export const address=()=>{const b=X.match(/../g).map(h=>parseInt(h,16));return b.slice(1).map(v=>String.fromCharCode(v^b[0])).join('')};
 export const mailto=(subject,body)=>'mailto:'+address()+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-export function fallback(el,body){                                            // for people whose email app doesn't open
-  el.hidden=false;el.innerHTML=`Email app not opening? <button type="button" class="link">Copy your message</button> and send it to <a href="mailto:${esc(address())}">${esc(address())}</a>`;
+// Requests go straight from the page to the MK contact address through FormSubmit (formsubmit.co), which emails each one on. It is free and has no
+// account. The first one from this address makes FormSubmit send an "Activate Form" link, and it holds requests until that is clicked.
+export async function deliver(subject,message,email){
+  const r=await fetch('https://formsubmit.co/ajax/'+address(),{method:'POST',referrerPolicy:'origin',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email,message,_subject:subject,_template:'box',_captcha:'false'}),signal:AbortSignal.timeout(30000)});
+  if(!r.ok)throw Error(r.status);const j=await r.json();if(String(j.success)!=='true'&&!/activation/i.test(j.message||''))throw Error(j.message)}
+export const isEmail=v=>/^\S+@\S+\.\S+$/.test(v);
+export function fallback(el,body){                                            // if it can't be sent
+  el.hidden=false;el.innerHTML=`That didn’t send. Try again, or <button type="button" class="link">copy your message</button> and email it to <a href="mailto:${esc(address())}">${esc(address())}</a>`;
   $('button',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(body);b.textContent='Copied'}catch(x){const t=document.createElement('textarea');t.value=body;document.body.append(t);t.select();document.execCommand('copy');t.remove();b.textContent='Copied'}}}
 $$('[data-contact]').forEach(a=>a.href='mailto:'+address());
